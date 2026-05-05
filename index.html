@@ -4,226 +4,30 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Git: Лабораторная работа №4 и №10</title>
-    <style>
-        :root {
-            --bg-color: #f4f7f6;
-            --text-color: #333;
-            --primary-color: #f05032;
-            --secondary-color: #2c3e50;
-            --code-bg: #2d2d2d;
-            --code-text: #f8f8f2;
-            --card-bg: #ffffff;
-            --accent-blue: #3498db;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            display: flex;
-        }
-
-        nav {
-            width: 250px;
-            background-color: var(--secondary-color);
-            color: white;
-            height: 100vh;
-            position: fixed;
-            overflow-y: auto;
-            padding-top: 20px;
-            display: flex;
-            flex-direction: column;
-        }
-
-        nav h2 {
-            text-align: center;
-            margin-bottom: 20px;
-            font-size: 1.5rem;
-            border-bottom: 1px solid rgba(255,255,255,0.1);
-            padding-bottom: 10px;
-        }
-
-        nav ul {
-            list-style: none;
-        }
-
-        nav li a {
-            display: block;
-            padding: 15px 20px;
-            color: #bdc3c7;
-            text-decoration: none;
-            transition: 0.3s;
-            border-left: 4px solid transparent;
-        }
-
-        nav li a:hover, nav li a.active {
-            background-color: rgba(255,255,255,0.05);
-            color: white;
-            border-left-color: var(--primary-color);
-        }
-
-        main {
-            margin-left: 250px;
-            padding: 40px;
-            width: 100%;
-            max-width: 1200px;
-        }
-
-        header {
-            margin-bottom: 40px;
-            border-bottom: 2px solid var(--primary-color);
-            padding-bottom: 20px;
-        }
-
-        h1 {
-            font-size: 2.5rem;
-            color: var(--secondary-color);
-        }
-
-        h1 span {
-            color: var(--primary-color);
-        }
-
-        section {
-            background: var(--card-bg);
-            padding: 30px;
-            margin-bottom: 30px;
-            border-radius: 8px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-            scroll-margin-top: 20px;
-        }
-
-        h2 {
-            color: var(--secondary-color);
-            margin-bottom: 15px;
-            border-left: 5px solid var(--primary-color);
-            padding-left: 15px;
-        }
-
-        h3 {
-            margin-top: 20px;
-            margin-bottom: 10px;
-            color: var(--accent-blue);
-        }
-
-        p {
-            margin-bottom: 15px;
-        }
-
-        .code-block {
-            background-color: var(--code-bg);
-            color: var(--code-text);
-            padding: 15px;
-            border-radius: 5px;
-            font-family: 'Consolas', 'Monaco', monospace;
-            overflow-x: auto;
-            margin-bottom: 15px;
-            position: relative;
-        }
-
-        .code-block::before {
-            content: "BASH";
-            position: absolute;
-            top: 0;
-            right: 0;
-            background: rgba(255,255,255,0.1);
-            color: #aaa;
-            font-size: 0.7rem;
-            padding: 2px 8px;
-            border-bottom-left-radius: 5px;
-        }
-
-        .comment {
-            color: #75715e;
-            display: block;
-            margin-bottom: 5px;
-        }
-
-        .cmd {
-            color: #a6e22e;
-        }
-
-        .flag {
-            color: #66d9ef;
-        }
-
-        .arg {
-            color: #e6db74;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 20px 0;
-        }
-
-        th, td {
-            border: 1px solid #ddd;
-            padding: 12px;
-            text-align: left;
-        }
-
-        th {
-            background-color: var(--secondary-color);
-            color: white;
-        }
-
-        tr:nth-child(even) {
-            background-color: #f2f2f2;
-        }
-
-        footer {
-            text-align: center;
-            margin-top: 50px;
-            color: #7f8c8d;
-            font-size: 0.9rem;
-        }
-
-        @media (max-width: 768px) {
-            body {
-                flex-direction: column;
-            }
-            nav {
-                width: 100%;
-                height: auto;
-                position: relative;
-            }
-            main {
-                margin-left: 0;
-                padding: 20px;
-            }
-        }
-    </style>
+    <!-- Подключение внешнего CSS файла -->
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <nav>
     <h2>Git Theory</h2>
     <ul>
-        <li><a href="#intro" class="active">Intro</a></li>
+        <li><a href="#intro" class="active">Введение</a></li>
         <li><a href="#config">Config & Init</a></li>
         <li><a href="#staging">Staging Area</a></li>
-        <li><a href="#history">Log</a></li>
-        <li><a href="#branching">Branching</a></li>
+        <li><a href="#history">История (Log)</a></li>
+        <li><a href="#branching">Ветвление</a></li>
         <li><a href="#merging">Merge vs Rebase</a></li>
         <li><a href="#cherry">Cherry-pick</a></li>
         <li><a href="#stash">Stash & Restore</a></li>
-        <li><a href="#remote">Remote</a></li>
+        <li><a href="#remote">Remote (Push/Pull)</a></li>
         <li><a href="#convention">Conventional Commits</a></li>
     </ul>
 </nav>
 
 <main>
     <header id="intro">
-        <h1>Лабораторная работа 4 & 10. <span>Git</span></h1>
-        <p>Степаненко Александра Максимовна. ЕТ-113</p>
+        <h1>Лабораторная работа <span>Git</span></h1>
         <p>Теоретический справочник по основным командам и концепциям системы контроля версий.</p>
     </header>
 
@@ -380,7 +184,7 @@
     </section>
 
     <footer>
-        <p>Lab 4 & 10 | ЮУрГУ, ПМиИ</p>
+        <p>Created for Lab 4 & 10 | ЮУрГУ, ПМиИ</p>
     </footer>
 </main>
 
