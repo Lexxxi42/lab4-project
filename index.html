@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Git: Лабораторная работа №4 и №10</title>
+    <style>
+        :root {
+            --bg-color: #f4f7f6;
+            --text-color: #333;
+            --primary-color: #f05032;
+            --secondary-color: #2c3e50;
+            --code-bg: #2d2d2d;
+            --code-text: #f8f8f2;
+            --card-bg: #ffffff;
+            --accent-blue: #3498db;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+        }
+
+        nav {
+            width: 250px;
+            background-color: var(--secondary-color);
+            color: white;
+            height: 100vh;
+            position: fixed;
+            overflow-y: auto;
+            padding-top: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        nav h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 10px;
+        }
+
+        nav ul {
+            list-style: none;
+        }
+
+        nav li a {
+            display: block;
+            padding: 15px 20px;
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: 0.3s;
+            border-left: 4px solid transparent;
+        }
+
+        nav li a:hover, nav li a.active {
+            background-color: rgba(255,255,255,0.05);
+            color: white;
+            border-left-color: var(--primary-color);
+        }
+
+        main {
+            margin-left: 250px;
+            padding: 40px;
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        header {
+            margin-bottom: 40px;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+        }
+
+        h1 span {
+            color: var(--primary-color);
+        }
+
+        section {
+            background: var(--card-bg);
+            padding: 30px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            scroll-margin-top: 20px;
+        }
+
+        h2 {
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+            border-left: 5px solid var(--primary-color);
+            padding-left: 15px;
+        }
+
+        h3 {
+            margin-top: 20px;
+            margin-bottom: 10px;
+            color: var(--accent-blue);
+        }
+
+        p {
+            margin-bottom: 15px;
+        }
+
+        .code-block {
+            background-color: var(--code-bg);
+            color: var(--code-text);
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            overflow-x: auto;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .code-block::before {
+            content: "BASH";
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: rgba(255,255,255,0.1);
+            color: #aaa;
+            font-size: 0.7rem;
+            padding: 2px 8px;
+            border-bottom-left-radius: 5px;
+        }
+
+        .comment {
+            color: #75715e;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .cmd {
+            color: #a6e22e;
+        }
+
+        .flag {
+            color: #66d9ef;
+        }
+
+        .arg {
+            color: #e6db74;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+            }
+            nav {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+            main {
+                margin-left: 0;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <h2>Git Theory</h2>
+    <ul>
+        <li><a href="#intro" class="active">Intro</a></li>
+        <li><a href="#config">Config & Init</a></li>
+        <li><a href="#staging">Staging Area</a></li>
+        <li><a href="#history">Log</a></li>
+        <li><a href="#branching">Branching</a></li>
+        <li><a href="#merging">Merge vs Rebase</a></li>
+        <li><a href="#cherry">Cherry-pick</a></li>
+        <li><a href="#stash">Stash & Restore</a></li>
+        <li><a href="#remote">Remote</a></li>
+        <li><a href="#convention">Conventional Commits</a></li>
+    </ul>
+</nav>
+
+<main>
+    <header id="intro">
+        <h1>Лабораторная работа 4 & 10. <span>Git</span></h1>
+        <p>Степаненко Александра Максимовна. ЕТ-113</p>
+        <p>Теоретический справочник по основным командам и концепциям системы контроля версий.</p>
+    </header>
+
+    <section id="config">
+        <h2>1. Настройка и Инициализация</h2>
+        <p>Перед началом работы необходимо представиться системе Git. Это важно, так как эти данные будут зашиты в каждый ваш коммит.</p>
+        
+        <div class="code-block">
+            <span class="comment"># Установка имени и почты (глобально для всего ПК)</span>
+            git config <span class="flag">--global</span> user.name <span class="arg">"Your Name"</span><br>
+            git config <span class="flag">--global</span> user.email <span class="arg">"email@example.com"</span>
+        </div>
+
+        <h3>Создание репозитория</h3>
+        <p>Есть два пути: создать новый пустой репозиторий или скопировать существующий.</p>
+        <div class="code-block">
+            <span class="comment"># Вариант А: Новый репозиторий</span>
+            mkdir project && cd project<br>
+            git init<br><br>
+            <span class="comment"># Вариант Б: Клонирование</span>
+            git clone <span class="arg">&lt;URL&gt;</span>
+        </div>
+    </section>
+
+    <section id="staging">
+        <h2>2. Рабочая директория и Индекс</h2>
+        <p>Git имеет три основных состояния файлов: <strong>Modified</strong> (изменен), <strong>Staged</strong> (проиндексирован) и <strong>Committed</strong> (зафиксирован).</p>
+
+        <div class="code-block">
+            git status <span class="comment"># Проверка текущего состояния файлов</span><br>
+            git add index.html <span class="comment"># Добавить конкретный файл в индекс</span><br>
+            git add . <span class="comment"># Добавить все измененные файлы в индекс</span><br>
+            git commit <span class="flag">-m</span> <span class="arg">"feat: initial commit"</span> <span class="comment"># Сохранение снимка (снапшота)</span>
+        </div>
+
+        <h3>Просмотр различий (Diff)</h3>
+        <ul>
+            <li><code>git diff</code> — показывает изменения между рабочей директорией и индексом (что вы еще не добавили).</li>
+            <li><code>git diff --staged</code> — показывает изменения между индексом и последним коммитом (что пойдет в следующий коммит).</li>
+        </ul>
+    </section>
+
+    <section id="history">
+        <h2>3. История коммитов</h2>
+        <p>Команда <code>git log</code> позволяет просматривать историю изменений.</p>
+        <div class="code-block">
+            git log <span class="comment"># Подробный список</span><br>
+            git log <span class="flag">--oneline</span> <span class="comment"># Кратко: хеш и сообщение</span><br>
+            git log <span class="flag">--oneline --graph --all</span> <span class="comment"># Граф ветвлений (визуально)</span>
+        </div>
+    </section>
+
+    <section id="branching">
+        <h2>4. Ветвление (Branching)</h2>
+        <p>Ветки позволяют вести разработку изолированно от основной линии (main/master).</p>
+        <div class="code-block">
+            git branch feature/header <span class="comment"># Создать ветку</span><br>
+            git checkout feature/header <span class="comment"># Переключиться на ветку</span><br>
+            git checkout <span class="flag">-b</span> feature/footer <span class="comment"># Создать и сразу переключиться</span>
+        </div>
+    </section>
+
+    <section id="merging">
+        <h2>5. Слияние: Merge vs Rebase</h2>
+        
+        <h3>Git Merge</h3>
+        <p>Создает новый "коммит слияния", который объединяет истории двух веток. История сохраняется полностью, включая хронологию.</p>
+        <div class="code-block">git merge feature/header</div>
+
+        <h3>Git Rebase</h3>
+        <p>"Перебазирует" коммиты текущей ветки поверх указанной. История становится линейной, как будто изменения вносились последовательно.</p>
+        <div class="code-block">git rebase main</div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Характеристика</th>
+                    <th>Merge</th>
+                    <th>Rebase</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>История</td>
+                    <td>Нелинейная, сохраняет структуру</td>
+                    <td>Линейная, чистая</td>
+                </tr>
+                <tr>
+                    <td>Безопасность</td>
+                    <td>Безопасен для публичных веток</td>
+                    <td>Опасен для общих веток (переписывает историю)</td>
+                </tr>
+                <tr>
+                    <td>Применение</td>
+                    <td>Интеграция фич в main</td>
+                    <td>Актуализация фичи перед мержем</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section id="cherry">
+        <h2>6. Cherry-pick</h2>
+        <p>Позволяет взять <strong>один конкретный коммит</strong> из одной ветки и применить его в другой, не сливая ветки целиком.</p>
+        <div class="code-block">
+            <span class="comment"># Взять один коммит по хешу</span>
+            git cherry-pick <span class="arg">a1b2c3d</span><br><br>
+            <span class="comment"># Взять диапазон коммитов</span>
+            git cherry-pick <span class="arg">start_hash^..end_hash</span>
+        </div>
+    </section>
+
+    <section id="stash">
+        <h2>7. Stash и Restore</h2>
+        
+        <h3>Git Stash (Закладки)</h3>
+        <p>Если нужно переключить ветку, но изменения не готовы к коммиту, их можно временно спрятать в стек.</p>
+        <div class="code-block">
+            git stash <span class="comment"># Спрятать изменения</span><br>
+            git stash pop <span class="comment"># Достать последние спрятанные изменения</span><br>
+            git stash list <span class="comment"># Посмотреть список спрятанного</span>
+        </div>
+
+        <h3>Git Restore (Отмена изменений)</h3>
+        <p>Современный способ отменять действия (пришел на смену <code>git reset</code> и <code>checkout -- file</code>).</p>
+        <div class="code-block">
+            git restore index.html <span class="comment"># Отменить изменения в файле (рабочая дир.)</span><br>
+            git restore <span class="flag">--staged</span> style.css <span class="comment"># Убрать файл из индекса (не удаляя изменения)</span>
+        </div>
+    </section>
+
+    <section id="remote">
+        <h2>8. Удаленные репозитории</h2>
+        <p>Синхронизация вашего локального репозитория с сервером (например, GitHub, GitLab).</p>
+        <div class="code-block">
+            git remote add origin <span class="arg">&lt;URL&gt;</span> <span class="comment"># Привязка удаленного репо</span><br>
+            git push <span class="flag">-u</span> origin main <span class="comment"># Первая отправка ветки</span><br>
+            git fetch origin <span class="comment"># Скачать изменения, но не применять</span><br>
+            git pull origin main <span class="comment"># Скачать и слить (Fetch + Merge)</span>
+        </div>
+    </section>
+
+    <section id="convention">
+        <h2>9. Conventional Commits</h2>
+        <p>Соглашение об именовании коммитов для автоматизации релизов и читаемости истории.</p>
+        <p>Формат: <code>type: description</code></p>
+        <ul>
+            <li><code>feat:</code> новая функциональность.</li>
+            <li><code>fix:</code> исправление бага.</li>
+            <li><code>docs:</code> изменение документации.</li>
+            <li><code>style:</code> форматирование (пробелы, точки с запятой), не влияющее на логику.</li>
+            <li><code>refactor:</code> правка кода без исправления багов и добавления фич.</li>
+        </ul>
+    </section>
+
+    <footer>
+        <p>Lab 4 & 10 | ЮУрГУ, ПМиИ</p>
+    </footer>
+</main>
+
+<script>
+    // Простой скрипт для подсветки активного пункта меню при скролле
+    const sections = document.querySelectorAll('section, header');
+    const navLi = document.querySelectorAll('nav ul li a');
+
+    window.addEventListener('scroll', () => {
+        let current = '';
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop;
+            if (pageYOffset >= sectionTop - 60) {
+                current = section.getAttribute('id');
+            }
+        });
+
+        navLi.forEach(a => {
+            a.classList.remove('active');
+            if (a.getAttribute('href').includes(current)) {
+                a.classList.add('active');
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
